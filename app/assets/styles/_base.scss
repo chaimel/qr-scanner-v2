@@ -1,0 +1,53 @@
+// HTML elements (body, h1, p, ul)
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/functions" as *;
+
+.wrapper {
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1196px;
+    width: 100%;
+    position: relative;
+
+    &--outer {
+        max-width: 1440px;
+    }
+}
+
+.disabled {
+    opacity: 0.32;
+    pointer-events: none;
+    cursor: none;
+}
+
+.status {
+    display: inline-block;
+    padding: 0 12px;
+    line-height: 24px;
+    font-weight: 600;
+    border-radius: 120px;
+    &.default{
+        color: theme-color(gray, 80);
+        border: solid 1px theme-color(gray, 50);
+    }
+    &.home{
+        color: theme-color(gray, 80);
+        border: solid 1px theme-color(gray, 50);
+    }
+    &.before_production{
+        color: #fff;
+        background: theme-color(warning,60);
+    }
+}
+
+
+.circle-status {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    &.default{
+        background: theme-color(warning,60);
+    }
+
+}

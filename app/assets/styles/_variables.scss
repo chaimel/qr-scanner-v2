@@ -1,0 +1,194 @@
+// Colors, fonts, z-index, spacing
+
+$image_path     : "http://localhost:4000/static/images";
+$icon_path      : "http://localhost:4000/static/icons";
+
+$breakpoints: (
+    xxl: 1920px,
+    xl: 1440px,
+    lg: 1366px,
+    md: 1280px,
+    sm: 1024px,
+    xs: 768px,
+    xxs: 320px
+);
+
+$colors: (
+    primary: (
+        base: #3dd7d5,
+        10: #d8f7f7,
+        20: #bef2f1,
+        30: #9eebea,
+        40: #7ee4e3,
+        50: #5ddedc,
+        60: #33b3b1,
+        70: #298f8e,
+        80: #1f6c6b,
+        90: #144847,
+        100: #0c2b2b
+    ),
+    secondary: (
+        base: #252e35,
+        10: #d3d5d7,
+        20: #b6b9bC,
+        30: #92969a,
+        40: #6e7478,
+        50: #495157,
+        60: #1f262c,
+        70: #191f23,
+        80: #13171b,
+        90: #0c0f12,
+        100: #07090b
+    ),
+    turqoise: (
+        base: #3dd7d5,
+        10: #d8f7f7,
+        20: #bef2f1,
+        30: #9eebea,
+        40: #7ee4e3,
+        50: #5ddedc,
+        60: #33b3b1,
+        70: #298f8e,
+        80: #1f6c6b,
+        90: #144847,
+        100: #0c2b2b
+    ),
+    gunmetal: (
+        base: #252e35,
+        10: #d3d5d7,
+        20: #b6b9bC,
+        30: #92969a,
+        40: #6e7478,
+        50: #495157,
+        60: #1f262c,
+        70: #191f23,
+        80: #13171b,
+        90: #0c0f12,
+        100: #07090b
+    ),
+    gray: (
+        base: #d9d9d9,
+        10: #fafafa,
+        20: #f2f2f2,
+        30: #ececec,
+        40: #e6e6e6,
+        50: #dfdfdf,
+        60: #b5b5b5,
+        70: #919191,
+        80: #666666,
+        90: #404041,
+        100: #2b2b2b
+    ),
+    success: (
+        base: #33b42a,
+        10: #d6f0d4,
+        20: #bbe6b8,
+        30: #99da95,
+        40: #77cd71,
+        50: #55c14e,
+        60: #2b9623,
+        70: #22781c,
+        80: #1a5a15,
+        90: #113c0e,
+        100: #0a2408
+    ),
+    warning: (
+        base: #ffbe03,
+        10: #fff2cd,
+        20: #ffe9ab,
+        30: #ffdE81,
+        40: #ffd457,
+        50: #ffc92d,
+        60: #d59e03,
+        70: #aa7f02,
+        80: #805f02,
+        90: #553f01,
+        100: #332601
+    ),
+    error: (
+        base: #f62730,
+        10: #ffdedf,
+        20: #fcb7bA,
+        30: #fb9398,
+        40: #f96F75,
+        50: #f84b53,
+        60: #cd2128,
+        70: #a41a20,
+        80: #7b1418,
+        90: #520d10,
+        100: #31080a
+    ),
+    ultramarine: (
+        base: #2e3191,
+        10: #e4e5fa,
+        20: #b9bada,
+        30: #9798c8,
+        40: #7476b6,
+        50: #5153a3,
+        60: #262979,
+        70: #1f2161,
+        80: #171848,
+        90: #0f1030,
+        100: #090a1d
+    ),
+    lynch: (
+        base: #668292,
+        10: #e9f0f3,
+        20: #ccd5db,
+        30: #b2c0c8,
+        40: #99acb6,
+        50: #8097a4,
+        60: #556c7a,
+        70: #445761,
+        80: #334149,
+        90: #222B31,
+        100: #141A1D
+    ),
+    azure: (
+        base: #037ff9,
+        10: #e2f0ff,
+        20: #abd4fd,
+        30: #81bffc,
+        40: #57aafb,
+        50: #2d94fa,
+        60: #036acf,
+        70: #0255a6,
+        80: #02407d,
+        90: #012a53,
+        100: #011932
+    ),
+    aloha: (
+        base: #10b798,
+        10: #ddfaf4,
+        20: #afe7dd,
+        30: #87dbcb,
+        40: #60cfba,
+        50: #38c3a9,
+        60: #028c74,
+        70: #0b7A65,
+        80: #085b4c,
+        90: #053d33,
+        100: #03251e
+    ),
+    blood: (
+        base: #d42941,
+        10: #ffe3e7,
+        20: #f1b8c0,
+        30: #e994a0,
+        40: #e27080,
+        50: #db4d61,
+        60: #b12236,
+        70: #8d1b2b,
+        80: #6a1521,
+        90: #470e16,
+        100: #2a080d
+    )
+);
+
+@each $color-name, $shades in $colors {
+    @each $shade-name, $shade-value in $shades {
+        :root {
+            --color-#{"#{$color-name}"}-#{$shade-name}: #{$shade-value};
+        }
+    }
+}

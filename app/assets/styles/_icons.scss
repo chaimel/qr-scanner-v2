@@ -1,0 +1,133 @@
+@use "@/assets/styles/functions" as *;
+@use "@/assets/styles/variables" as *;
+
+// Sizes
+$icon-size-sm: 24px;
+$icon-size-md: 52px;
+$icon-size-lg: 120px;
+
+.icon {
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: $icon-size-sm;
+    height: $icon-size-sm;
+    position: relative;
+    &--drop {
+        width: 8px;
+        height: 8px;
+        content: "";
+        border-right: 2px solid #2f3b44;
+        border-bottom: 2px solid #2f3b44;
+        transform: rotate(45deg);
+        position: absolute;
+        right: 0;
+        top: calc(50% - 7px);
+        margin: 0;
+    }
+
+    // &__site-icon {background-image: url("#{$icon_path}/site-icon.svg"); width: 34px; height: 40px;}
+    // &__search {background-image: url("#{$icon_path}/r.search.svg");}
+    // &__cart {background-image: url("#{$icon_path}/r.shop.cart.svg");}
+    // &__notification {background-image: url("#{$icon_path}/notification.svg");}
+    // &__cartv2 {background-image: url("#{$icon_path}/btn__icon--cartv2.svg");}
+    // &__down-arrow {background-image: url("#{$icon_path}/down-arrow.svg");}
+    // &__close {background-image: url("#{$icon_path}/close-icon.svg");}
+    // &__close-white {background-image: url("#{$icon_path}/close-icon.svg");}
+    // &__plane {background-image: url("#{$icon_path}/r.paper.plane.white.svg");}
+    // &__arrow-right-long {background-image: url("#{$icon_path}/r.long.arrow.right.svg");}
+    // &__arrow-right--sm {background-image: url("#{$icon_path}/r.long.arrow.right.svg");width: $icon-size-sm; height: $icon-size-sm;}
+    // &__stars {background-image: url("#{$icon_path}/r.stars.svg");}
+    // &__star-ultramarine {background-image: url("#{$icon_path}/r.star.ultramarine.svg");}
+    // &__medal-lynch {background-image: url("#{$icon_path}/r.medal.lynch.svg");}
+    // &__eye-azure {background-image: url("#{$icon_path}/r.eye.azure.svg");}
+    // &__check-circle-aloha {background-image: url("#{$icon_path}/r.check.circle.aloha.svg");}
+    // &__shopping-bag-black {background-image: url("#{$icon_path}/r.shopping.bag.black.svg");}
+    // &__xsm-star--white {background-image: url("#{$icon_path}/xsm-star--white.svg");width: 12px; height: 12px;}
+    // &__xsm-star--yellow {background-image: url("#{$icon_path}/xsm-star--yellow.svg");width: 20px; height: 20px;}
+
+    // &__address {background-image: url("#{$icon_path}/icon.address.png"); width: $icon-size-lg; height: $icon-size-lg;}
+    // &__shipping {background-image: url("#{$icon_path}/icon.shipping.png"); width: $icon-size-lg; height: $icon-size-lg;}
+    // &__turnaround-time {background-image: url("#{$icon_path}/icon.turnaround-time.png"); width: $icon-size-lg; height: $icon-size-lg;}
+    // &__sticker-diecut {background-image: url("#{$icon_path}/sticker.diecut.png"); width: $icon-size-md; height: $icon-size-md;}
+    // &__sticker-circle {background-image: url("#{$icon_path}/sticker.circle.png"); width: $icon-size-md; height: $icon-size-md;}
+    // &__sticker-hologram {background-image: url("#{$icon_path}/sticker.hologram.png"); width: $icon-size-md; height: $icon-size-md;}
+    // &__sticker-rectangle {background-image: url("#{$icon_path}/sticker.rectangle.png"); width: $icon-size-md; height: $icon-size-md;}
+
+    
+    // &__profile {background-image: url("#{$icon_path}/icon-profile.svg");}
+    // &__home {background-image: url("#{$icon_path}/icon-home.svg");}
+    // &__orders {background-image: url("#{$icon_path}/icon-orders.svg");}
+    // &__points {background-image: url("#{$icon_path}/icon-points.svg");}
+    // &__coupons {background-image: url("#{$icon_path}/icon-coupons.svg");}
+    // &__reviews {background-image: url("#{$icon_path}/icon-reviews.svg");}
+    // &__quote {background-image: url("#{$icon_path}/icon-quote.svg");}
+    // &__star {background-image: url("#{$icon_path}/star.svg"); width: 12px; height: 12px;}
+    // &__form-checkbox__check {background-image: url("#{$icon_path}/form-checkbox__check.svg");}
+    // &__info__circle-red {background-image: url("#{$icon_path}/info__circle-red.svg");}
+    // &__verification {background-image: url("#{$icon_path}/verification.svg");}
+
+    // &__shipping-address {background-image: url("#{$icon_path}/my-page/address/icon-shipping.svg"); width: $icon-size-sm; height: $icon-size-sm;}
+    // &__billing-address {background-image: url("#{$icon_path}/my-page/address/icon-billing.svg"); width: $icon-size-sm; height: $icon-size-sm;}
+    // &__drop-address {background-image: url("#{$icon_path}/my-page/address/icon-drop.svg"); width: $icon-size-sm; height: $icon-size-sm;}
+
+    // &__regular-eye {background-image: url("#{$icon_path}/regular-eye.svg");}
+    // &__regular-eye--slash {background-image: url("#{$icon_path}/regular-eye--slash.svg");}
+    // &__regular-user--plus {background-image: url("#{$icon_path}/regular-user--plus.svg");}
+    // &__regular-cogs {background-image: url("#{$icon_path}/regular-cogs.svg");}
+    // &__regular-notes {background-image: url("#{$icon_path}/regular-notes.svg");}
+    // &__regular-info--circle {background-image: url("#{$icon_path}/regular-info--circle.svg");}
+    // &__regular-long-arrow-right--white {background-image: url("#{$icon_path}/regular-long-arrow-right--white.svg");}
+    // &__regular-check--green {background-image: url("#{$icon_path}/regular-check--green.svg");}
+    // &__regular-image {background-image: url("#{$icon_path}/regular-image.svg");}
+    // &__regular-pen {background-image: url("#{$icon_path}/regular-pen.svg");}
+    // &__regular-download {background-image: url("#{$icon_path}/regular-download.svg");}
+    // &__regular-minus {background-image: url("#{$icon_path}/regular-minus.svg"); width: $icon-size-sm; height: $icon-size-sm;}
+    // &__regular-plus {background-image: url("#{$icon_path}/regular-plus.svg"); width: $icon-size-sm; height: $icon-size-sm;}
+    // &__regular-slider--horizontal {background-image: url("#{$icon_path}/regular-slider--horizontal.svg"); width: $icon-size-sm; height: $icon-size-sm;}
+    // &__regular-circle--info {background-image: url("#{$icon_path}/regular-circle--info.svg"); width: 20px; height: 20px;}
+    // &__regular-user {background-image: url("#{$icon_path}/regular-user.svg");}
+    // &__regular-home {background-image: url("#{$icon_path}/regular-home.svg");}
+    // &__regular-boxes {background-image: url("#{$icon_path}/regular-boxes.svg");}
+    // &__regular-star {background-image: url("#{$icon_path}/regular-star.svg");}
+    // &__regular-ticket {background-image: url("#{$icon_path}/regular-ticket.svg");}
+    // &__regular-comments {background-image: url("#{$icon_path}/regular-comments.svg");}
+    // &__regular-file-details {background-image: url("#{$icon_path}/regular-file-details.svg");}
+    // &__regular-flag {background-image: url("#{$icon_path}/regular-flag.svg");}
+    // &__regular-signout {background-image: url("#{$icon_path}/regular-signout.svg");}
+    // &__regular-question--circle {background-image: url("#{$icon_path}/regular-question--circle.svg");}
+    // &__regular-upload {background-image: url("#{$icon_path}/regular-upload.svg");}
+    // &__regular-trash {background-image: url("#{$icon_path}/regular-trash.svg");}
+
+    // &__solid-exclamation--triangle {background-image: url("#{$icon_path}/solid-exclamation--triangle.svg");}
+    // &__solid-caret {background-image: url("#{$icon_path}/solid-caret.svg");}
+
+    // &__flag-us {background-image: url("#{$icon_path}/flag-us.png"); width: 24px; height: 16px;}
+
+    // &__gem--triangle {background-image: url("#{$icon_path}/gem--triangle.png"); width: 52px; height: 44px;}
+    // &__gem--hexagon {background-image: url("#{$icon_path}/gem--hexagon.png"); width: 44px; height: 52px;}
+
+    // &__ellipsis--horizontal {background-image: url("#{$icon_path}/ellipsis--horizontal.svg");width: $icon-size-sm; height: $icon-size-sm;}
+    // &__ellipsis--vertical {background-image: url("#{$icon_path}/ellipsis--vertical.svg");width: $icon-size-sm; height: $icon-size-sm;}
+
+    // &__heart--active {background-image: url("#{$icon_path}/heart--active.svg");width: 40px; height: 40px;}
+    // &__heart--inactive {background-image: url("#{$icon_path}/heart--inactive.svg");width: 40px; height: 40px;}
+
+    // // Social
+    // &__social--facebook {background-image: url("#{$icon_path}/social--facebook.svg");}
+    // &__social--google {background-image: url("#{$icon_path}/social--google.svg");}
+
+    // // toast
+    // &__toast--success {background-image: url("#{$icon_path}/toast/toast--success.svg");}
+    // &__toast--error {background-image: url("#{$icon_path}/toast/toast--success.svg");}
+
+    // // drop
+    // &__drop--down {background-image: url("#{$icon_path}/drop--down.svg");}
+    // &__drop--up {background-image: url("#{$icon_path}/drop--down.svg");}
+
+    // &__delete--medium {background-image: url("#{$icon_path}/delete--medium.svg");}
+
+    // // Points
+    // &__sample-badge {background-image: url("#{$icon_path}/my-page/points/badge.png"); width: 80px;height: 64px;}
+}
+

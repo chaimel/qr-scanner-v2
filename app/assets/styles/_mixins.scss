@@ -1,0 +1,167 @@
+// Flex helpers, breakpoints, scrollbar
+
+@use "sass:map";
+@use "@/assets/styles/variables" as *;
+
+/* scrollbar on google chrome */
+@mixin scrollbar {
+    scrollbar-width: thin;
+    &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba($color: #000000, $alpha: 0.1);
+        background-color: #e6e6e6;
+    }
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+        background-color: #fff;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 20px;
+        -webkit-box-shadow: inset 0 0 6px rgba($color: #000000, $alpha: 0.2);
+        background-color: #b3b3b3;
+    }
+}
+
+@mixin form-focus {
+    &:focus {
+        border: 1px solid #a7cb5a;
+    }
+}
+
+@mixin autofill {
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover, 
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+        border: 1px solid #f7f9fa;
+        -webkit-text-fill-color: #414141;
+        -webkit-box-shadow: 0 0 0px 1000px #f7f9fa inset;
+    }
+}
+
+@mixin autofill-login {
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover, 
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+        border: 0;
+        -webkit-text-fill-color: #414141;
+        -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    }
+}
+
+@mixin tooltip-show {
+    &:hover {
+        .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+    }
+}
+
+@mixin ellipsis {
+    max-width: 100%;
+    display: inline-block;
+    vertical-align: top;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+@mixin ellipsis-block {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* text css
+@param font-size, text color, font-weight */
+@mixin text($font_size, $color, $font_weight) {
+    font-size: $font_size;
+    color: $color;
+    font-weight: $font_weight;
+}
+
+/* display inline-block
+@param vertical alignment */
+@mixin display-ib($align) {
+    display: inline-block;
+    vertical-align: $align;
+}
+
+/* translate element to middle
+@param left or right */
+@mixin translate-middle($side, $position : 0) {
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    @if $side == left {
+        left: $position;
+    }
+    @if $side == right {
+        right: $position;
+    } 
+}
+
+/* translate element to center */
+@mixin translate-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* box-shadow
+@param top-right-bottom-left, color, opacity */
+@mixin box-shadow($sides, $box_color, $box_opacity: 1.0) {
+    box-shadow:         $sides rgba($color: $box_color, $alpha: $box_opacity);
+    -moz-box-shadow:    $sides rgba($color: $box_color, $alpha: $box_opacity);
+    -webkit-box-shadow: $sides rgba($color: $box_color, $alpha: $box_opacity);
+}
+
+/* placeholder
+@param content */
+@mixin placeholder {
+    &::placeholder {@content};
+    &::-webkit-input-placeholder {@content};
+    &::-moz-placeholder {@content};
+    &:-ms-input-placeholder {@content};
+    &:-moz-placeholder {@content};
+}
+
+
+@mixin breakpoint($size) {
+    @media (max-width: map.get($breakpoints, $size)) {
+        @content;
+    }
+}
+
+
+// Skeleton Loader
+
+@mixin skeleton-anim {
+    animation: skeleton-fade 0.7s infinite alternate;
+}
+
+@mixin skeleton-standard {
+    @include skeleton-anim;
+}
+
+@keyframes skeleton-fade {
+    0% { opacity: 1; }
+    20% { opacity: 0.7; }
+    50% { opacity: 0.5; }
+    70% { opacity: 0.2; }
+    100% { opacity: 0; }
+}

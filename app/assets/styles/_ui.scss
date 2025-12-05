@@ -1,0 +1,247 @@
+@use "@/assets/styles/functions" as *;
+@use "sass:list";
+// === Centralized Button Sizes ===
+//(height, padding, font size, icon size)
+$btn-sizes: (
+  sm: (32px, 0 12px, 14px, 16px),
+  md: (40px, 0 16px, 16px, 20px),
+  lg: (48px, 0 20px, 18px, 24px),
+);
+
+
+.ui-btn {
+    padding: 4px 24px;
+    display: inline-flex;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    line-height: 24px;
+    height: 48px;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+
+    // === Sizing ===
+
+    @each $size, $props in $btn-sizes {
+        $height: list.nth($props, 1);
+        $padding: list.nth($props, 2);
+        $font-size: list.nth($props, 3);
+        $icon-size: list.nth($props, 4);
+
+        &--#{$size} {
+            height: $height;
+            padding: $padding;
+            font-size: $font-size;
+
+            &.ui-btn--icon-only {
+                width: $height;
+                height: $height;
+                padding: 0;
+                justify-content: center;
+
+                .icon {
+                    width: $icon-size;
+                    height: $icon-size;
+                }
+            }
+        }
+    }
+
+    // === Variants ===
+    &--no-border {
+        color: theme-color(secondary, base);
+    }
+
+    &--center {
+        justify-content: center;
+    }
+
+    &--outline {
+        color: theme-color(secondary, base);
+        border: 1px solid theme-color(gray, 80);
+        background: #fff;
+    }
+
+    &--primary {
+        color: theme-color(secondary, base);
+        border: 1px solid theme-color(primary, 40);
+        background: linear-gradient(180deg, theme-color(primary, 10) 0%, theme-color(primary, 20) 30%, theme-color(primary, 20) 100%);
+    }
+
+    &--secondary {
+        color: #fff;
+        border-radius: 8px;
+        border: 1px solid theme-color(gray, 50);
+        background: linear-gradient(0deg, theme-color(secondary, base) 0%, theme-color(secondary, base) 70%, theme-color(secondary, 40) 100%);
+    }
+
+    &--gray {
+        color: #fff;
+        border-radius: 8px;
+        border: 1px solid theme-color(gray, 50);
+        opacity: 0.5;
+        background: linear-gradient(0deg, #252E35 0%, #252E35 70%, #6E7478 100%);
+    }
+}
+
+.ui-icon {
+    &--small {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.ui-card {
+    border-radius: 16px;
+    border: 1px solid theme-color(gray, 30);
+    background: #fff;
+    padding: 40px;
+    color: theme-color(secondary, base);
+    display: flex;
+    gap: 24px;
+}
+
+.ui-pill {
+    display: inline-flex;
+    border-radius: 99px;
+    padding: 4px 16px 4px 12px;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    &--no-icon {
+        padding: 4px 16px;
+        text-align: center;
+        .icon {
+            display: none;
+        }
+    }
+    &--size-small {
+        padding: 2px 8px;
+        height: 20px;
+        gap: 4px;
+        font-size: 14px;
+    }
+}
+
+.ui-pill-v2 {
+    display: inline-flex;
+    border-radius: 8px;
+    padding: 8px 16px;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    &--no-icon {
+        padding: 4px 16px;
+        text-align: center;
+    }
+}
+
+.ui-toast {
+    padding: 8px 16px 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 4px 0 rgba(51, 51, 51, 0.04), 0 4px 10px 0 rgba(51, 51, 51, 0.10);
+    position: absolute;
+    left: 100%;
+    top: 0;
+
+    &--error {
+        background: theme-color(error, base);
+        color: #fff;
+    }
+    &--one-line {
+        white-space: nowrap;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    &--no-icon {
+        .icon {display: none;}
+    }
+    &--hidden {
+        display: none;
+    }
+}
+
+
+.ui-toast-fixed {
+    padding: 8px 16px 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 4px 0 rgba(51, 51, 51, 0.04), 0 4px 10px 0 rgba(51, 51, 51, 0.10);
+    position: absolute;
+    left: 100%;
+    top: 0;
+
+    &--error {
+        background: theme-color(error, base);
+        color: #fff;
+    }
+    &--one-line {
+        white-space: nowrap;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    &--no-icon {
+        .icon {display: none;}
+    }
+    &--hidden {
+        display: none;
+    }
+}
+
+.ui-stepper {
+    width: 100%;
+    position: relative;
+    &__steps {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        height: 8px;
+    }
+    &__step {
+        border-radius: 8px;
+        background: theme-color(gray, 50);
+        width: 100%;
+        height: 100%;
+        transition: .4s;
+        &--active {
+            background-color: theme-color(secondary, base);
+        }
+    }
+}
+
+
+.ui-progress{
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 3px;
+    border-radius: 120px;
+    background: #fff;
+    box-shadow: 0 1px 2px 0 rgba(51, 51, 51, 0.08), 0 1px 4px 0 rgba(51, 51, 51, 0.08);
+
+    &__track{
+        display: block;
+        width: calc(100% - 6px);
+        background: #FFF1FC;
+        height: 6px;
+        border-radius: 120px;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        z-index: 1;
+    }
+
+    &__fill{
+        display: block;
+        height: 6px;
+        background: #FF4AD2;
+        position: relative;
+        z-index: 1;
+        border-radius: 120px;
+    }
+
+}

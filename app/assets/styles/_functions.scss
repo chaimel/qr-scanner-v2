@@ -1,0 +1,6 @@
+@use "sass:map";
+@use "@/assets/styles/variables" as *;
+
+@function theme-color($color-name, $step: base) {
+    @return map.get(map.get($colors, $color-name), $step);
+}

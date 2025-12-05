@@ -1,0 +1,87 @@
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/functions" as *;
+
+body {
+    font-family: figtree;
+    color: theme-color(secondary, 40);
+    font-size: 14px;
+}
+
+.heading {
+  font-family: "Plus Jakarta Sans";
+  color: theme-color(secondary, base);
+
+  &--regular { font-weight: 400; }
+  &--medium { font-weight: 500; }
+  &--semi-bold { font-weight: 600; }
+  &--bold { font-weight: 700; }
+  &--highlight { border-bottom: 4px solid #3DD7D5; display: inline-block }
+}
+
+h1, h2, h3, h4 {
+  @extend .heading;
+}
+
+h1, .heading1 {
+    font-size: 40px;
+    line-height: 56px;
+}
+
+h2, .heading2 {
+   font-size: 36px; 
+   line-height: 52px;
+}
+
+h3, .heading3 {
+    font-size: 32px;
+    line-height: 48px;
+}
+
+h4, .heading4 {
+    font-size: 28px;
+    line-height: 40px;
+}
+
+h5, .heading5 {
+    font-size: 24px;
+    line-height: 36px;
+}
+
+h6, .heading6 {
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.text {
+    color: theme-color(secondary, base);
+
+    &--regular { font-weight: 400; }
+    &--medium { font-weight: 500; }
+    &--semi-bold { font-weight: 600; }
+    &--bold { font-weight: 700; }
+    &--highlight { border-bottom: 4px solid #3DD7D5; display: inline-block }
+}
+
+p {
+    line-height: 24px;
+    @extend .text;
+}
+
+.link {
+    color: theme-color(primary, 60);
+    font-weight: 700;
+    text-decoration: underline;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+.hover{
+    cursor: pointer;
+    &--underline{
+        &:hover{
+            text-decoration: underline;
+        }
+    }
+}
